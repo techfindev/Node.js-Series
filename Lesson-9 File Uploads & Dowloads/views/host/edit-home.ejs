@@ -1,0 +1,52 @@
+<%- include('../partials/head') %>
+</head>
+<body>
+  <%- include('../partials/nav') %>
+
+  <main class="container mx-auto mt-8 p-8 bg-white rounded-lg shadow-md max-w-2xl">
+    <h1 class="text-3xl font-bold mb-6 text-center text-gray-800">Edit Your Home</h1>
+
+    <form action="/host/edit-home/<%= home.id %>" method="POST" enctype="multipart/form-data">
+
+      <label for="houseName" class="block mb-1">House name</label>
+      <input id="houseName" type="text" name="houseName" value="<%= home.houseName %>" required
+        class="w-full px-4 py-2 mb-4 border rounded-md">
+
+      <label for="price" class="block mb-1">Price per night</label>
+      <input id="price" type="number" name="price" value="<%= home.price %>" min="0" required
+        class="w-full px-4 py-2 mb-4 border rounded-md">
+
+      <label for="location" class="block mb-1">Location</label>
+      <input id="location" type="text" name="location" value="<%= home.location %>" required
+        class="w-full px-4 py-2 mb-4 border rounded-md">
+
+      <label for="rating" class="block mb-1">Rating</label>
+      <input id="rating" type="number" name="rating" value="<%= home.rating %>" min="0" max="5" step="0.1" required
+        class="w-full px-4 py-2 mb-4 border rounded-md">
+
+      <label for="description" class="block mb-1">Description</label>
+      <textarea id="description" name="description" rows="4"
+        class="w-full px-4 py-2 mb-4 border rounded-md"><%= home.description || '' %></textarea>
+
+      <% if (home.photoUrl) { %>
+        <img src="<%= home.photoUrl %>" alt="Current photo of <%= home.houseName %>" class="mb-4 h-48 w-full rounded-lg object-cover">
+      <% } %>
+      <label for="photo" class="block mb-1">Replace home photo (optional)</label>
+      <input id="photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp,image/gif"
+        class="w-full px-4 py-2 mb-6 border rounded-md">
+
+      <p class="mb-2 text-sm text-slate-600">
+        <%= home.rulesFileName ? "A house rules PDF is already saved." : "No house rules PDF has been added." %>
+      </p>
+      <label for="rulesFile" class="block mb-1">Add or replace house rules PDF (optional, up to 5 MB)</label>
+      <input id="rulesFile" type="file" name="rulesFile" accept="application/pdf,.pdf"
+        class="w-full px-4 py-2 mb-6 border rounded-md">
+
+      <button type="submit" class="w-full bg-blue-500 text-white py-2 rounded-md hover:bg-blue-600">
+        Save changes
+      </button>
+    </form>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

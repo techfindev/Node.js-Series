@@ -1,0 +1,43 @@
+<%- include('../partials/head') %>
+</head>
+<body>
+  <%- include('../partials/nav') %>
+
+  <main class="container mx-auto mt-10 p-8 max-w-2xl bg-white rounded-lg shadow-md">
+    <h2 class="text-3xl font-bold text-center text-red-500 mb-6">
+      Book <%= home.houseName %>
+    </h2>
+    <p class="text-center text-gray-600 mb-6">
+      <%= home.location %> | Rs <%= home.price %> / night
+    </p>
+
+    <form action="/bookings" method="POST">
+      <input type="hidden" name="homeId" value="<%= home.id %>">
+
+      <label for="guestName" class="block mb-1">Your name</label>
+      <input id="guestName" name="guestName" type="text" required
+        class="w-full border rounded p-2 mb-4">
+
+      <label for="guestEmail" class="block mb-1">Your email</label>
+      <input id="guestEmail" name="guestEmail" type="email" required
+        class="w-full border rounded p-2 mb-4">
+
+      <label for="checkIn" class="block mb-1">Check-in date</label>
+      <input id="checkIn" name="checkIn" type="date" required
+        class="w-full border rounded p-2 mb-4">
+
+      <label for="checkOut" class="block mb-1">Check-out date</label>
+      <input id="checkOut" name="checkOut" type="date" required
+        class="w-full border rounded p-2 mb-4">
+
+      <label for="guests" class="block mb-1">Number of guests</label>
+      <input id="guests" name="guests" type="number" min="1" value="1" required
+        class="w-full border rounded p-2 mb-6">
+
+      <button type="submit" class="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600">
+        Confirm booking
+      </button>
+    </form>
+  </main>
+</body>
+</html>

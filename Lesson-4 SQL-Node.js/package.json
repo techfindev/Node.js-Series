@@ -1,0 +1,29 @@
+{
+  "name": "mvc",
+  "version": "1.0.0",
+  "description": "This is backend code of our User project.",
+  "license": "ISC",
+  "author": "Rehan Ansari",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:css": "tailwindcss -i ./public/input.css -o ./public/output.css --minify",
+    "tailwind": "tailwindcss -i ./public/input.css -o ./public/output.css --watch",
+    "start": "npm run build:css && node app.js",
+    "dev": "npm run build:css && nodemon app.js"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.24.6"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.6.2",
+    "nodemon": "^3.1.14",
+    "postcss": "^8.5.32",
+    "tailwindcss": "^3.4.19"
+  },
+  "keywords": []
+}

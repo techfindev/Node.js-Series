@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your listings | Stayfinder</title>
+    <link rel="stylesheet" href="/output.css" />
+  </head>
+  <body class="flex min-h-screen flex-col bg-stone-50 text-stone-800 antialiased">
+    <%- include("../partials/header") %>
+    <main class="mx-auto w-[88%] max-w-6xl flex-1 py-11 sm:py-16">
+      <section class="mb-9">
+        <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">Host dashboard</p>
+        <h1 class="mb-3 text-4xl font-extrabold tracking-tight text-stone-900 sm:text-6xl">Your listings</h1>
+        <p class="mb-4 text-stone-600">Stays added from this browser are saved in the project data file.</p>
+        <a class="inline-block rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white transition hover:bg-emerald-900" href="/host/add-home">Add another stay</a>
+      </section>
+
+      <% if (homes.length) { %>
+        <section class="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-label="Your listings">
+          <% homes.forEach((home) => { %>
+            <%- include("../partials/home-card", { home: { ...home, isFavourite: false } }) %>
+          <% }) %>
+        </section>
+      <% } else { %>
+        <p class="rounded-xl border border-dashed border-stone-300 p-7 text-stone-600">No stays yet. Add your first listing to get started.</p>
+      <% } %>
+    </main>
+    <%- include("../partials/footer") %>
+  </body>
+</html>

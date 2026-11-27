@@ -1,0 +1,34 @@
+[
+  {
+    "id": "garden-cottage",
+    "name": "Garden Cottage",
+    "location": "Nainital, Uttarakhand",
+    "price": 2400,
+    "description": "A quiet cottage surrounded by greenery, with a sunny patio and an easy walk to the lake.",
+    "image": "/uploads/02eab168-f655-4028-9316-7249b4d4528f.jpg"
+  },
+  {
+    "id": "city-loft",
+    "name": "Old Town Loft",
+    "location": "Jaipur, Rajasthan",
+    "price": 3100,
+    "description": "A bright, comfortable loft close to local markets, cafés, and the historic city centre.",
+    "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "lake-house",
+    "name": "Lakeview House",
+    "location": "Udaipur, Rajasthan",
+    "price": 4200,
+    "description": "A relaxed stay with a lake view, a spacious living room, and room for the whole family.",
+    "image": "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    "id": "nazim",
+    "name": "nazim",
+    "location": "noida",
+    "price": 999,
+    "description": "nice room",
+    "image": "/uploads/02eab168-f655-4028-9316-7249b4d4528f.jpg"
+  }
+]

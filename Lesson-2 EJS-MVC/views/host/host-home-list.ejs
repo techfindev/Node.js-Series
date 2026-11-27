@@ -1,0 +1,28 @@
+<%= include('../partials/head') %>
+  </head>
+  <body>
+    <%- include('../partials/nav') %>
+    <main class="container mx-auto mt-8 max-w-6xl px-4">
+      <h1 class="mb-6 text-center text-3xl font-bold text-red-500">Your Listed Homes</h1>
+      <% if (registeredHomes.length === 0) { %>
+        <p class="text-center text-gray-600">You have not added any homes yet.</p>
+      <% } else { %>
+        <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <% registeredHomes.forEach(home => { %>
+            <li class="overflow-hidden rounded-lg bg-white shadow-md">
+              <% if (home.photoUrl) { %>
+                <img src="<%= home.photoUrl %>" alt="<%= home.houseName %>" class="h-48 w-full object-cover" />
+              <% } %>
+              <div class="p-4">
+                <h2 class="text-xl font-semibold text-gray-800"><%= home.houseName %></h2>
+                <p class="mt-2 text-gray-600"><%= home.location %></p>
+                <p class="mt-2 font-semibold text-red-500">Rs <%= home.price %> / night</p>
+                <p class="mt-1 text-gray-700">Rating: <%= home.rating %></p>
+              </div>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </main>
+  </body>
+</html>

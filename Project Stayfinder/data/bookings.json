@@ -1,0 +1,25 @@
+[
+  {
+    "id": "56f7c227-e8aa-4531-8394-343c2e6e026f",
+    "homeId": "nazim",
+    "homeName": "nazim",
+    "guestName": "Rehan Ansari",
+    "guestEmail": "eriewaroiiw@gmail.com",
+    "checkIn": "2026-11-27",
+    "checkOut": "2026-11-28",
+    "guests": 2,
+    "createdAt": "2026-11-07T22:00:16.264Z"
+  },
+  {
+    "id": "450551c3-c528-464e-b352-2c2c66b4f1c7",
+    "homeId": "lake-house",
+    "homeName": "Lakeview House",
+    "guestName": "nitesh",
+    "guestEmail": "dgg@gmail.com",
+    "checkIn": "2026-11-12",
+    "checkOut": "2026-11-13",
+    "guests": 1,
+    "status": "Pending",
+    "createdAt": "2026-11-07T22:05:37.846Z"
+  }
+]

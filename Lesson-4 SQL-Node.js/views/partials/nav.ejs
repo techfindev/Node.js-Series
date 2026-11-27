@@ -1,0 +1,38 @@
+<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 text-slate-700 shadow-sm backdrop-blur">
+  <nav class="mx-auto flex max-w-7xl items-center gap-5 px-4 py-3 sm:px-6" aria-label="Main navigation">
+    <a href="/" class="flex shrink-0 items-center gap-2 rounded-xl px-1 text-xl font-bold tracking-tight text-rose-500">
+      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-500 text-white shadow-md shadow-rose-200">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5" aria-hidden="true">
+          <path d="M3 11l9-8 9 8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 10v10h14V10M9 20v-6h6v6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>airbnb</span>
+    </a>
+
+    <div class="min-w-0 flex-1 overflow-x-auto">
+      <ul class="flex min-w-max items-center justify-end gap-1">
+        <li>
+          <a href="/homes" class="<%= currentPage === 'Home' ? 'bg-slate-100 text-slate-950' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950' %> rounded-xl px-3 py-2 text-sm font-semibold transition">Homes</a>
+        </li>
+        <li>
+          <a href="/favourites" class="<%= currentPage === 'favourites' ? 'bg-rose-50 text-rose-600' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950' %> rounded-xl px-3 py-2 text-sm font-semibold transition">Favourites</a>
+        </li>
+        <li>
+          <a href="/bookings" class="<%= currentPage === 'bookings' ? 'bg-rose-50 text-rose-600' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950' %> rounded-xl px-3 py-2 text-sm font-semibold transition">Bookings</a>
+        </li>
+        <li>
+          <a href="/host/host-home-list" class="<%= currentPage === 'host-homes' ? 'bg-slate-100 text-slate-950' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950' %> rounded-xl px-3 py-2 text-sm font-semibold transition">Host Homes</a>
+        </li>
+        <li>
+          <a href="/host/add-home" class="<%= currentPage === 'addHome' ? 'bg-rose-600' : 'bg-slate-950 hover:bg-rose-600' %> ml-1 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+              <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z"/>
+            </svg>
+            Add Home
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>

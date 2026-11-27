@@ -1,0 +1,78 @@
+<%- include('../partials/head') %>
+  </head>
+  <body>
+    <%- include('../partials/nav') %>
+    <main class="mx-auto my-10 max-w-2xl px-4">
+      <section class="overflow-hidden rounded-3xl bg-white shadow-xl shadow-slate-200/70">
+        <div class="bg-gradient-to-r from-rose-500 to-orange-400 px-8 py-7 text-white">
+          <p class="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-white/80">Join the community</p>
+          <h1 class="text-3xl font-bold tracking-tight">Create your account</h1>
+          <p class="mt-2 text-sm text-white/90">Find your next stay or share a home with guests.</p>
+        </div>
+        <div class="p-8">
+          <% if (errors.length > 0) { %>
+            <div role="alert" aria-live="polite" class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <p class="mb-2 font-semibold">Please check the following:</p>
+              <ul class="list-inside list-disc space-y-1">
+                <% errors.forEach((error) => { %>
+                  <li><%= error.msg %></li>
+                <% }) %>
+              </ul>
+            </div>
+          <% } %>
+          <form action="/signup" method="POST" class="space-y-5">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="firstName" class="mb-1.5 block text-sm font-semibold text-slate-700">First name</label>
+                <input id="firstName" name="firstName" type="text" autocomplete="given-name" required value="<%= values.firstName %>" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-rose-500 focus:ring-4 focus:ring-rose-100">
+              </div>
+              <div>
+                <label for="lastName" class="mb-1.5 block text-sm font-semibold text-slate-700">Last name</label>
+                <input id="lastName" name="lastName" type="text" autocomplete="family-name" required value="<%= values.lastName %>" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-rose-500 focus:ring-4 focus:ring-rose-100">
+              </div>
+            </div>
+            <div>
+              <label for="email" class="mb-1.5 block text-sm font-semibold text-slate-700">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" required value="<%= values.email %>" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-rose-500 focus:ring-4 focus:ring-rose-100">
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="password" class="mb-1.5 block text-sm font-semibold text-slate-700">Password</label>
+                <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-rose-500 focus:ring-4 focus:ring-rose-100">
+              </div>
+              <div>
+                <label for="confirmPassword" class="mb-1.5 block text-sm font-semibold text-slate-700">Confirm password</label>
+                <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-rose-500 focus:ring-4 focus:ring-rose-100">
+              </div>
+            </div>
+            <fieldset>
+              <legend class="mb-2 text-sm font-semibold text-slate-700">I want to join as</legend>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 p-4 transition has-[:checked]:border-rose-400 has-[:checked]:bg-rose-50">
+                  <input type="radio" name="userType" value="guest" <%= values.userType === "guest" ? "checked" : "" %> required class="accent-rose-500">
+                  <span>
+                    <span class="block font-semibold text-slate-800">Guest</span>
+                    <span class="text-xs text-slate-500">Discover a place to stay</span>
+                  </span>
+                </label>
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 p-4 transition has-[:checked]:border-rose-400 has-[:checked]:bg-rose-50">
+                  <input type="radio" name="userType" value="host" <%= values.userType === "host" ? "checked" : "" %> required class="accent-rose-500">
+                  <span>
+                    <span class="block font-semibold text-slate-800">Host</span>
+                    <span class="text-xs text-slate-500">Share a home with guests</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+            <label class="flex items-start gap-3 text-sm text-slate-600">
+              <input type="checkbox" name="terms" value="accepted" <%= values.termsAccepted ? "checked" : "" %> required class="mt-0.5 accent-rose-500">
+              <span>I agree to the terms and conditions.</span>
+            </label>
+            <button type="submit" class="w-full rounded-xl bg-slate-950 px-5 py-3.5 font-semibold text-white shadow-lg shadow-slate-300 transition hover:bg-rose-600 focus:outline-none focus:ring-4 focus:ring-rose-200">Create account</button>
+          </form>
+          <p class="mt-6 text-center text-sm text-slate-600">Already have an account? <a href="/login" class="font-semibold text-rose-600 hover:underline">Sign in</a></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

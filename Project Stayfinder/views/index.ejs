@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stayfinder | Places to stay</title>
+    <link rel="stylesheet" href="/output.css" />
+  </head>
+  <body class="flex min-h-screen flex-col bg-stone-50 text-stone-800 antialiased">
+    <%- include("partials/header") %>
+
+    <main class="mx-auto w-[88%] max-w-6xl flex-1 py-11 sm:py-16">
+      <section class="mb-9">
+        <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">A little change of scenery</p>
+        <h1 class="mb-3 text-4xl font-extrabold tracking-tight text-stone-900 sm:text-6xl">Find your next stay</h1>
+        <p class="text-stone-600">Browse welcoming places, then open a listing for all the details.</p>
+      </section>
+
+      <section class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-label="Available stays">
+        <% homes.forEach((home) => { %>
+          <%- include("partials/home-card", { home }) %>
+        <% }) %>
+      </section>
+    </main>
+    <%- include("partials/footer") %>
+  </body>
+</html>
